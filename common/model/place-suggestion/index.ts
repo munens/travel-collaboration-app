@@ -1,0 +1,1 @@
+export type {PlaceSuggestion} from './place-suggestion'
