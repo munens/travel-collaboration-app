@@ -1,1 +1,1 @@
-export type {PlaceSuggestion} from './place-suggestion'
+export type {PlaceSuggestion} from './place-suggestion';

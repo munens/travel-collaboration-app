@@ -1,7 +1,7 @@
 import {Router, Request} from 'express';
 import {ChatService} from './service';
 import {BaseController} from '../model';
-import {logControllerError, logControllerSuccess, validateRequestBody} from '../middleware';
+import {logControllerError, logControllerSuccess, validateRequestBody, logger} from '../middleware';
 import {sendMessageBodySchema} from './schemas';
 
 interface SendMessageBody {

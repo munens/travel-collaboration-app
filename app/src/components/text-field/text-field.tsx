@@ -1,4 +1,5 @@
 import React from "react";
+import classNames from "classnames";
 
 interface ITextFieldProps {
   readonly placeholder?: string;
@@ -7,6 +8,7 @@ interface ITextFieldProps {
   readonly onKeyDown?: (e: React.KeyboardEvent<HTMLInputElement>) => void;
   readonly type: string;
   readonly value: string;
+  readonly className?: string;
 }
 
 const TextField = ({
@@ -16,8 +18,9 @@ const TextField = ({
   placeholder,
   onChange,
   onKeyDown,
+  className,
 }: ITextFieldProps) => (
-  <div className="mb-4">
+  <div className={classNames("mb-4", className)}>
     <label htmlFor="text-field">{label}</label>
     <input
       className="mt-1 py-1 px-3 rounded-md w-full text-base border border-black-900"

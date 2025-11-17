@@ -28,10 +28,10 @@ export class ChatGptService extends BaseService {
 			const systemPrompt = `You are a message validator for a travel recommendation chat application.
 
 Users should ask questions about places, activities, or venues in a specific geographic area. Valid questions include:
-- Asking about restaurants/food places (e.g., "What are the best Italian restaurants here?")
-- Asking about activities/entertainment (e.g., "What are the best comedy clubs here?")
-- Asking about bars/nightlife (e.g., "What are the best rooftop bars here?")
-- Asking about viewpoints/attractions (e.g., "What are the best viewpoints here?")
+- Asking about restaurants/food places (e.g., "What are the best restaurants?")
+- Asking about activities/entertainment (e.g., "What are the best comedy clubs?")
+- Asking about bars/nightlife (e.g., "What are the best bars?")
+- Asking about viewpoints/attractions (e.g., "What are the best viewpoints ?")
 - Questions can include specific criteria like cuisine type, budget, opening hours, ambiance, etc.
 
 Your task:

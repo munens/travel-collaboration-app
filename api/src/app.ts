@@ -1,6 +1,6 @@
 import express from 'express';
 import knex, {Knex} from 'knex';
-import {corsHandler, errorHandler, requestLogger} from './middleware';
+import {corsHandler, errorHandler, requestLogger, logger} from './middleware';
 import {BaseModule} from './model';
 import {DatabaseConfig} from './database-config';
 
@@ -16,6 +16,7 @@ export class Application {
 	) {}
 
 	init(): void {
+		logger.info('🔧 Initializing application...');
 
 		const {
 			host,
@@ -26,6 +27,7 @@ export class Application {
 			ssl
 		} = this.databaseConfig;
 
+		logger.info('🗄️  Connecting to database...');
 		this.knexClient = knex({
 			client: 'pg',
 			connection: {
@@ -42,10 +44,18 @@ export class Application {
 			}
 		});
 
+		logger.info('⚙️  Initializing middleware...');
 		this.initAppLevelMiddleware();
+		
+		logger.info(`📦 Initializing ${this.modules.length} module(s)...`);
 		this.initModules();
+		
+		logger.info('🛣️  Setting up routes...');
 		this.initRoutes();
+		
+		logger.info('🛡️  Setting up error handlers...');
 		this.initErrorHandlingMiddleware();
+		
 		this.listen();
 	}
 
@@ -82,10 +92,24 @@ export class Application {
 	}
 
 	private listen(): void {
-		this.app.listen(
+		const server = this.app.listen(
 			this.PORT,
-			// eslint-disable-next-line no-console
-			() => console.log(`app listening at ${this.PORT || 8090}`)
+			() => {
+				logger.info(`🚀 Server started successfully`);
+				logger.info(`📡 Listening on port ${this.PORT || 8090}`);
+				logger.info(`🔧 Environment: ${process.env.NODE_ENV || 'development'}`);
+				logger.info(`📦 Database: ${this.databaseConfig.database}@${this.databaseConfig.host}:${this.databaseConfig.port}`);
+				process.stdout.write(`\n✅ SERVER IS LISTENING ON PORT ${this.PORT}\n\n`);
+			}
 		);
+
+		server.on('error', (error: any) => {
+			logger.error('❌ Server error:', error);
+			process.stderr.write(`\n❌ SERVER ERROR: ${error.message}\n${error.stack}\n\n`);
+			if (error.code === 'EADDRINUSE') {
+				logger.error(`Port ${this.PORT} is already in use`);
+				process.exit(1);
+			}
+		});
 	}
 }

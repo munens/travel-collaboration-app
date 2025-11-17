@@ -1,6 +1,10 @@
 export {
 	PlaceSuggestion
-} from './place-suggestion'
+} from './place-suggestion';
 export {
 	Session
-} from './session'
+} from './session';
+export {
+	LocationRecommendation,
+	RecommendationResponse
+} from './recomendation-response';

@@ -17,6 +17,8 @@ export interface MapBounds {
   maxLng: number;
 }
 
+export type { MapMarker as MapMarkerType };
+
 interface GoogleMapComponentProps {
   markers: MapMarker[];
   bounds: MapBounds;
@@ -136,6 +138,12 @@ const GoogleMapComponent: React.FC<GoogleMapComponentProps> = ({
                 : undefined
             }
             key={marker.id}
+            label={{
+              text: marker.title || "",
+              color: "#1F2937",
+              fontSize: "13px",
+              fontWeight: "bold",
+            }}
             onClick={() => handleMarkerClick(marker)}
             position={{ lat: marker.lat, lng: marker.lng }}
             title={marker.title}

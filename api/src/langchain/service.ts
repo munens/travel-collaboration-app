@@ -1,10 +1,11 @@
 import {BaseService, InternalServerError} from '../model';
 import {logger} from '../middleware';
 import {ChatOpenAI} from '@langchain/openai';
-import {HumanMessage, AIMessage, BaseMessage} from '@langchain/core/dist/messages/index.js';
+
 import {Session} from '@travel-collaboration-app/common/model';
 import {PlacesApiService} from '../places-api';
 import {Client, PlaceInputType} from '@googlemaps/google-maps-services-js';
+import {AIMessage, BaseMessage, HumanMessage} from '@langchain/core/messages';
 
 export interface LocationRecommendation {
 	name: string;
@@ -97,6 +98,7 @@ IMPORTANT INSTRUCTIONS:
 4. Explain why each place matches the user's request
 5. Consider the conversation history for follow-up questions
 6. If the user refines their query (e.g., budget, cuisine type), filter from previous recommendations or provide new ones
+7. Attempt to list as many places as possible
 
 Return your response as a JSON array with this structure:
 [

@@ -23,6 +23,7 @@ export class ChatService extends BaseService {
 		isValidFormat: boolean;
 		locations?: LocationRecommendation[];
 		conversationContext?: string;
+		userQuestion?: string;
 	}> {
 		try {
 			// Validate message format using ChatGPT
@@ -31,6 +32,7 @@ export class ChatService extends BaseService {
 			if (!validation.isValid) {
 				return {
 					success: false,
+					userQuestion: message,
 					isValidFormat: false,
 					feedback: validation.feedback || 'Please ask about places, activities, or venues in the area. For example: "What are the best Italian restaurants here?" or "What are the best rooftop bars for a night cap?"'
 				};
@@ -66,6 +68,7 @@ export class ChatService extends BaseService {
 				isValidFormat: true,
 				locations: recommendations.locations,
 				conversationContext: recommendations.conversationContext,
+				userQuestion: message,
 				message: `Found ${recommendations.locations.length} location${recommendations.locations.length !== 1 ? 's' : ''} matching your request.`
 			};
 		} catch (error) {

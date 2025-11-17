@@ -1,4 +1,4 @@
-import React, { ReactNode } from "react";
+import { ReactNode } from "react";
 import classNames from "classnames";
 
 type OpacityLevel = "low" | "medium" | "high";
@@ -26,7 +26,7 @@ const OverlayPanel = ({
   return (
     <div
       className={classNames(
-        "shadow-lg h-full",
+        "shadow-lg h-full overflow-hidden",
         opacityClasses[opacity],
         {
           "rounded-lg": rounded,
